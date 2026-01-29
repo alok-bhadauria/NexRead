@@ -1,0 +1,64 @@
+Project Guide for NexRead
+
+# Tech Stack
+
+## Frontend (React + Vite)
+- Core: React, Vite
+- Styling: Tailwind CSS
+- Animation: Framer Motion
+- Navigation: React Router Dom
+- State Management: Context API (built-in)
+- Icons: Lucide React / React Icons
+- Charts: ApexCharts / React-ApexCharts
+- HTTP Client: Axios
+- Notifications: React Hot Toast / React Toastify
+
+## Backend (Node.js + Express)
+- Runtime: Node.js
+- Framework: Express.js
+- Database: MongoDB (Atlas)
+- ODM: Mongoose
+- Authentication: JSON Web Tokens (JWT), Bcryptjs
+- File Uploads: Multer
+- Cloud Storage: Cloudinary
+- Environment Variables: Dotenv
+- CRM/Cors: Cors
+
+# Database Schemas (MongoDB)
+
+## User Schema
+- Properties: Name, Username, Email, Password, Role (Visitor/User/Admin/Seller), Avatar, Bio, Address, StorageUsed, Tier (Free/Premium), GoogleId, CreatedAt.
+
+## Book Schema
+- Properties: Title, Author, Description, Genre, Type (Book/Notes/etc), Price, Rating, FileUrl, CoverUrl, SellerId, Reviews (Array), CreatedAt.
+
+## Seller Schema (Optional/Embedded)
+- Properties: UserId, ShopName, Ratings, BooksSold, Earnings.
+
+## Ticket/Support Schema
+- Properties: UserId, Type (Feedback/Complaint), Message, Status (Open/Closed), CreatedAt.
+
+# Directory Structure
+
+## Backend
+/backend
+  /config         # Database and Cloudinary configuration
+  /controllers    # Logic for handling requests
+  /models         # Mongoose schemas
+  /routes         # API routes
+  /middleware     # Auth and Error handling middleware
+  /utils          # Helper functions
+  server.js       # Entry point
+
+## Frontend
+/frontend
+  /src
+    /assets       # Images, icons
+    /components   # Reusable UI components (Header, Footer, Cards)
+    /layouts      # Layout wrappers (MainLayout, AuthLayout)
+    /pages        # Page components (Home, Login, Dashboard)
+    /context      # Global state context
+    /hooks        # Custom hooks
+    /services     # API calls
+    App.jsx       # Main component
+    main.jsx      # Entry point

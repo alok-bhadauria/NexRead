@@ -1,0 +1,119 @@
+Project Architecture & Deep Documentation: NexRead
+
+# 1. Introduction
+
+## Project Idea & Concept
+NexRead is a smart, modern, web-based book reading platform designed to bridge the gap between readers and sellers. It acts as a comprehensive ecosystem where users can read books, manage a personalized library, and purchase new titles. The core concept revolves around providing a seamless, visually stunning, and user-friendly experience for book enthusiasts.
+
+## Description
+NexRead enables users to:
+- Browse and read books in a dedicated "Reader" interface.
+- Manage their own digital library with uploads (PDF, Text, etc.).
+- Buy and sell books/notes through a marketplace.
+- Connect with friends and share reading experiences.
+- Access a dashboard with insights and quick tools.
+
+## Inspiration
+The interface and user experience are inspired by modern, premium platforms like Spotify (sidebar navigation), GitHub (user profiles), and clean minimalist readers. The goal is to maximize screen real estate for content while keeping navigation intuitive.
+
+## Features
+- **Smart Reader**: Customizable reading experience (Eye comfort mode).
+- **Marketplace**: Buy/Sell books, notes, mock tests.
+- **Social Graph**: Friend system, profiles, messaging.
+- **Charts & Analytics**: Dashboards for Users and Admins.
+- **Secure Auth**: JWT, Google OAuth, Password Encryption.
+- **Role-Based Access**: Visitor, User, Admin, Seller.
+
+## Scope
+- **In-Scope**: Web application, Responsive Design, Authentication, Book Upload/Read, Marketplace, Admin Panel.
+- **Out-of-Scope**: Native Mobile Apps (initially), Offline Mode (initially), Physical Book Delivery.
+
+# 2. Tech Stack Details
+
+## Frontend
+- **Framework**: React.js (via Vite) - For high-performance, component-based UI.
+- **Language**: JavaScript (ES6+).
+- **Styling**: Tailwind CSS - For utility-first, rapid, and responsive styling.
+- **Animations**: Framer Motion - For smooth layout transitions and micro-interactions.
+
+## Backend
+- **Runtime**: Node.js - For scalable, non-blocking network applications.
+- **Framework**: Express.js - Minimalist web framework to handle routing and middleware.
+- **Database**: MongoDB Atlas - Cloud-hosted NoSQL database for flexible schema design.
+
+# 3. Libraries & Dependencies
+
+## Frontend Libraries
+- `react-router-dom`: Handles client-side routing (SPA feeling).
+- `axios`: For making HTTP requests to the backend.
+- `apexcharts` & `react-apexcharts`: For data visualization on dashboards.
+- `lucide-react` / `react-icons`: comprehensive icon sets.
+- `framer-motion`: For complex animations (layout changes, page transitions).
+
+## Backend Libraries
+- `mongoose`: odm library for mongodb and node.js.
+- `dotenv`: loads environment variables from .env file.
+- `cors`: enables cross-origin resource sharing.
+- `bcryptjs`: library to help hash passwords.
+- `jsonwebtoken`: implementation of json web tokens for auth.
+- `multer`: node.js middleware for handling multipart/form-data (uploads).
+- `cloudinary`: SDK for integration with Cloudinary cloud storage.
+- `nodemon`: Monitor for any changes in your source and automatically restart your server (Dev).
+
+# 4. Directory Architecture
+
+## /backend
+- **Main Entry**: `server.js` - initializes app, connects generic middleware, connects DB, starts server.
+- **Folders**:
+    - `config/`: Configuration files (e.g., `db.js` for MongoDB connection).
+    - `controllers/`: The "Brain" of the backend. Contains functions that process requests, talk to models, and return responses.
+    - `models/`: Mongoose schemas defining the data structure (User, Book).
+    - `routes/`: Express routers that map URL endpoints to controller functions.
+    - `middleware/`: Interceptors for logic like `authMiddleware` (check token), `uploadMiddleware` (multer).
+    - `utils/`: Reusable helper functions (e.g., `nodeemailer` setup, error classes).
+
+## /frontend
+- **Main Entry**: `src/main.jsx` - Bootstraps the React app.
+- **Folders**:
+    - `src/components/`: Reusable UI elements (Header, Sidebar, footer, Button).
+    - `src/pages/`: Full page views (Home, Login, Dashboard, Market).
+    - `src/layouts/`: Wrappers like `DashboardLayout` (with sidebar) vs `PublicLayout` (no sidebar).
+    - `src/context/`: Context providers for global state (AuthContext, ThemeContext).
+    - `src/assets/`: Static files (images, fonts).
+
+# 5. Database Schema Names
+
+- **Users**: Stores user profile, credentials, and role info.
+- **Books**: Stores book metadata, pointers to file storage, and pricing.
+- **Orders/Transactions**: Records of purchases.
+- **Reviews**: User reviews on books.
+- **Tickets**: Support tickets and reports.
+
+# 6. Deep Concepts
+
+- **MVC Architecture**: Code is separated into Models (Data), Views (React Frontend), and Controllers (Logic).
+- **RESTful APIs**: Backend exposes standard HTTP endpoints (GET, POST, PUT, DELETE) for frontend consumption.
+- **CRUD Operations**: Create, Read, Update, Delete capabilities for all major entities.
+- **Session Management**: Stateless authentication using JWT. Token is sent on login and stored (in localStorage or HttpOnly Cookie), then sent in headers for protected routes.
+- **Security**: 
+    - **Password Encryption**: Hashed using Salt via Bcrypt.
+    - **Data Transmission**: HTTPS (in production).
+    - **Injection Prevention**: Mongoose sanitization prevents standard NoSQL injection.
+
+# 7. Deployment
+
+We will separate concerns by deploying services independently:
+- **Frontend Service (Render Static Site)**: Hosting the specialized React build.
+- **Backend Service (Render Web Service)**: Hosting the Node.js API.
+- **Database**: MongoDB Atlas Cluster.
+- **Storage**: Cloudinary for heavy media (Images, PDFs).
+
+# 8. Maintenance & Future Scope
+
+- **Maintenance**: Regular updates to dependencies, monitoring logs via Render dashboard.
+- **Future Scope**: 
+    - AI-based book recommendations.
+    - Audio book support (Text-to-Speech).
+    - Mobile Application (React Native).
+    - Offline reading support (PWA).
+    - Subscription models.
